@@ -1,0 +1,18 @@
+# Route every /api request through the front controller (index.php),
+# preserving the path so it can be dispatched by resource and id.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /worktrack/api/
+
+    # Real files (e.g. .config.json is denied below) and directories pass through.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Never serve the backend configuration file.
+<Files ".config.json">
+    Require all denied
+</Files>

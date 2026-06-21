@@ -1,0 +1,18 @@
+{
+  "db": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "name": "worktrack",
+    "user": "YOUR_DB_USER",
+    "pass": "YOUR_DB_PASSWORD"
+  },
+  "cors": {
+    "allowed_origins": [
+      "http://localhost:5173",
+      "http://127.0.0.1:5173"
+    ]
+  },
+  "auth": {
+    "token_ttl_hours": 168
+  }
+}
